@@ -33,7 +33,7 @@ Allowed priorities:
 - Medium
 - High
 
-A task may be completed only by an authenticated owner of its project. Record completion time and an activity event.
+A task may move from To do to In progress, or from In progress to Completed, only when all of its prerequisite tasks are Completed. A task with an incomplete prerequisite remains blocked and cannot be treated as ready for execution. Only the authenticated project owner may change task state. Record completion time and an activity event.
 
 ## Task dependencies
 
