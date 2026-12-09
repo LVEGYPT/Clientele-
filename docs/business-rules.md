@@ -77,7 +77,7 @@ Do not claim a project is behind schedule unless the system has enough planned d
 A project may be explicitly marked Completed only when all of the following are true:
 
 1. Every required deliverable is Verified.
-2. Every required task is Completed.
+2. Every task in the project is Completed.
 3. No unresolved blockers remain.
 4. The freelancer explicitly confirms completion.
 
