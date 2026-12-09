@@ -89,7 +89,8 @@ Constraints:
 - Unique `(project_id, owner_id, version_number)`.
 - Composite project ownership foreign key.
 - Once created, a scope version must not be updated or deleted through application operations.
-- The project's current version pointer must refer to a version belonging to the same project and owner.
+- Add a unique key on `(id, project_id, owner_id)` to support ownership-safe references.
+- The project's `current_scope_version_id` must reference a scope version belonging to the same project and owner. Implement this as a composite foreign key on `(current_scope_version_id, id, owner_id)` after both tables exist; the pointer is nullable while the project and baseline version are created.
 
 The initial accepted scope is version 1. Later approved scope changes create version 2, 3, and so on. Never overwrite the original baseline.
 
