@@ -68,7 +68,7 @@ Health is computed from project records using deterministic rules. Every flag mu
 - **At risk:** a project or milestone deadline is approaching while required work remains outstanding. The exact look-ahead threshold must be a named, centrally configured rule, not duplicated magic numbers.
 - **Scope impact:** an approved scope change has altered the agreed work and may affect deliverables, effort, or dates. Show the recorded impact rather than inventing a prediction.
 - **Unresolved scope:** one or more scope changes remain Pending.
-- **Ready for completion:** all required deliverables are Verified, all required tasks are Completed, and no unresolved blockers remain.
+- **Ready for completion:** all required deliverables are Verified, all project tasks are Completed, and no unresolved blockers remain.
 
 Do not claim a project is behind schedule unless the system has enough planned dates or progress checkpoints to support that conclusion. Do not present arbitrary percentages as predictions.
 
