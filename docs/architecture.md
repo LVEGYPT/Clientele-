@@ -119,7 +119,7 @@ Each flag must expose the records and rule that caused it. Health calculations s
 - **Database:** Neon PostgreSQL is the selected database provider. Its free allowance and any card requirement must be rechecked before provisioning.
 - **Development environment:** GitHub Codespaces is the preferred browser-based environment if the account's included quota is available. GitHub's browser editor alone cannot run a terminal, install dependencies, execute migrations, or run tests.
 - **Cost control:** No paid plan, card-backed service, paid add-on, auto-recharge, or billable usage is approved without explicit user approval.
-- **Vercel plan boundary:** The connected Vercel account is on the Hobby plan. Keep this project as a personal portfolio/demo. Do not turn it into a paid or commercial hosted service under Hobby; reassess plan eligibility before any such change.
+- **Vercel plan boundary:** The connected Vercel account is on the Hobby plan. Vercel's terms restrict Hobby to personal, non-commercial use, and its fair-use guidance defines commercial use broadly to include deployments intended for financial gain by anyone involved in producing the project. Because Clientele is intended to support freelance opportunities, Hobby eligibility is not established. Keep the Vercel project linked but do not publish a live deployment until the intended use is confirmed eligible or a suitable paid plan is explicitly approved. No paid plan is approved.
 
 ## Implementation order
 
