@@ -38,7 +38,7 @@ Explicit exclusions: payment processing, subscription management, public marketp
 | Unit and integration tests | Vitest |
 | Browser end-to-end tests | Playwright |
 | Source control | GitHub |
-| Deployment candidate | Netlify Free, subject to account setup and deployment verification |
+| Hosting and deployments | Vercel, linked to the GitHub repository |
 
 This is a modular monolith: one application, one backend, and one relational database. Business rules live in server-side modules and are not embedded only in UI components.
 
@@ -61,7 +61,7 @@ Every business record belongs to one authenticated user, either directly through
 Application authorization is mandatory even when database constraints exist. Every endpoint must:
 1. Resolve the current session on the server.
 2. Reject unauthenticated requests.
-3. scope reads and writes to the authenticated owner.
+3. Scope reads and writes to the authenticated owner.
 4. Validate referenced records belong to the same owner and project.
 5. Return safe errors without exposing another user's records.
 
@@ -113,15 +113,13 @@ Each flag must expose the records and rule that caused it. Health calculations s
 - Avoid logging passwords, session tokens, or sensitive client data.
 - Immutable scope history and append-only activity history at the application layer.
 
-## Free-tier and deployment decisions
+## Infrastructure and free-tier constraints
 
-Neon Free is the selected PostgreSQL candidate: its published free allowance currently includes 1 GB storage and 100 compute-hours per project per month. Limits can change and must be rechecked before account creation or deployment.
-
-Netlify Free is the deployment candidate. Netlify currently publishes a 300-credit monthly free allowance with a hard limit, supports Next.js, and states that commercial use is permitted on its Free plan. This makes it a better fit than Vercel Hobby for a portfolio project intended to support freelance work. Free-tier availability and terms are not an uptime guarantee.
-
-GitHub Codespaces is the preferred browser-based development environment if its included personal-account quota is available. GitHub's browser editor alone cannot run a terminal, install dependencies, execute migrations, or run tests.
-
-No paid plan, card-backed service, or billable add-on is approved. Do not enable auto-recharge or paid usage.
+- **Hosting:** Vercel. The GitHub repository is linked to the Vercel project `clientele`; pushes to `main` will trigger deployments once application source code exists.
+- **Database:** Neon PostgreSQL is the selected database provider. Its free allowance and any card requirement must be rechecked before provisioning.
+- **Development environment:** GitHub Codespaces is the preferred browser-based environment if the account's included quota is available. GitHub's browser editor alone cannot run a terminal, install dependencies, execute migrations, or run tests.
+- **Cost control:** No paid plan, card-backed service, paid add-on, auto-recharge, or billable usage is approved without explicit user approval.
+- **Vercel plan boundary:** The connected Vercel account is on the Hobby plan. Keep this project as a personal portfolio/demo. Do not turn it into a paid or commercial hosted service under Hobby; reassess plan eligibility before any such change.
 
 ## Implementation order
 
